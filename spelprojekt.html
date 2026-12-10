@@ -35,7 +35,11 @@
     {x: 700, y: 260, speed: 4},
     {x: 900, y: 360, speed: 5 },
   ]
-
+  var liv = 2
+ var varv = 0
+var kanBliTraffad = true
+var mål = {x: 823, y:245, size: 17, hojd: 70,  } 
+var timeout = 20
 
 
 function drawZombie (x, y) {
@@ -60,14 +64,41 @@ function drawZombie (x, y) {
 
   var prevX = player.x
   var prevY = player.y
+
+  if (timeout > 0){timeout--}
+
+
+  rectangle(mål.x, mål.y, mål.size, mål.hojd)
+  if(keyboard.right){
+    if ( player.x > mål.x && player.x < mål.x + mål.size && player.y > mål.y && player.y < mål.y + mål.hojd && timeout === 0){
+      console.log("hahahah")
+      varv = varv + 1;
+      timeout = 20
+    }
   
-  
+  }
+  if (varv > 2  ){text (100, 200, 200, "Good job you won",)}
   // 1. Loopa igenom zombie-arrayen 
   // 2. För varje zombies[i]
   // 3. kör en if-sats där zombies[i].x eller y kollas mot spelarens x eller y
   // 4. skriv rörelsen för zombies
+text(20, 45, 50, "Liv: " + liv, "red");
+text(20, 90, 50, "Varv: " + varv, "black");
+// if (player.x > 835 && player.y > 2*-35) {
+//     
+// }
 
   
+    for (var i = 0; i < zombies.length; i++) {
+    if (distance(player, zombies[i]) < 65 && kanBliTraffad) {
+
+        liv = liv - 1;
+        kanBliTraffad = false;
+
+        player.x = 100;
+        player.y = 300;
+    }
+
   for (var i = 0; i < zombies.length; i++) {
 
     if (zombies[i].x < player.x) {
@@ -86,11 +117,11 @@ function drawZombie (x, y) {
         zombies[i].y -= zombies[i].speed;
     }
 }
-for (var i = 0; i < zombies.length; i++) {
-    if (distance(player, zombies[i]) < 65) {
-        text(20, 70, 30, "AJ!", "red");
-    }
-}
+// for (var i = 0; i < zombies.length; i++) {
+//     if (distance(player, zombies[i]) < 65) {
+//         text(20, 70, 30, "AJ!", "red");
+//     }
+// }
      
    
   if (keyboard.right) {
@@ -167,10 +198,10 @@ for (var i = 0; i < zombies.length; i++) {
     for (var i = 0; i < zombies.length; i++) {
     drawZombie(zombies[i].x, zombies[i].y);
 }
-
+ text(50, 50, 40, "x är: " + player.x + " y är: " + player.y, 10, 20, "white" )
   
   
-}
+}}
    
     // function oval(x, y, rx, ry, color) {
     //   save();
