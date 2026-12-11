@@ -21,86 +21,170 @@
 
 
 
-
-     var player = {x: 360, y: 300, size: 10, color: "red", speed: 7};
-   var VANSTERc = {x: 450, y:540, size: 300, color: "#ffff0000"  };
-   var UPPEk = {x: 375, y: 250, bredd: 920, hojd: 100, color: "#ffff0000" }
-   var HOGERc = {x: 1250, y: 540, size: 300, color: "#ffff0000" }
-   var NEREk = {x: 380, y: 750, bredd: 900, hojd: 80, color: "#ffff0000"}
-   var MITTvc = {x: 510, y: 545, size: 210, color: "#ffff0000"}
-   var MITThc = {x: 1190, y:545, size: 210, color: "#ffff0000"}
+     //spelare
+     var player = {
+      x: 360, 
+      y: 300,
+      size: 10,
+      color: "red", 
+      speed: 7};
+   //Vänster circle
+   var VANSTERc = {
+    x: 450, 
+    y:540, 
+    size: 300, 
+    color: "#ffff0000"  };
+  //upp kvadrat 
+   var UPPEk = {
+    x: 375, 
+    y: 250, 
+    bredd: 920, 
+    hojd: 100, 
+    color: "#ffff0000" }
+  // höger circle
+   var HOGERc = {
+    x: 1250, 
+    y: 540, 
+    size: 300, 
+    color: "#ffff0000" }
+  //nere kvadrat
+   var NEREk = {x: 380, 
+    y: 750, bredd: 
+    900, 
+    hojd: 80, 
+    color: "#ffff0000"}
+  // mitt vänster circle
+   var MITTvc = {
+    x: 510, 
+    y: 545, 
+    size: 210, 
+    color: "#ffff0000"}
+  // mitt höger circle
+   var MITThc = {
+    x: 1190, 
+    y:545, 
+    size: 210, 
+    color: "#ffff0000"}
+   //motståndare
     var zombies = [ 
-    {x: 300, y: 220, speed: 2},
-    {x: 500, y: 400, speed: 3},
-    {x: 700, y: 260, speed: 4},
-    {x: 900, y: 360, speed: 5 },
+    {x: 500, y: 500, speed: 2},
+    {x: 500, y: 500, speed: 3},
+    {x: 500, y: 500, speed: 4},
+    {x: 500, y: 500, speed: 5 },
   ]
+  //Liv till spelaren
   var liv = 2
+// hur många varv spelaren ska åka 
  var varv = 0
+// spelare blir träffas
 var kanBliTraffad = true
-var mål = {x: 823, y:245, size: 17, hojd: 70,  } 
+//kvadrat för målet 
+var mål = {x: 823, y:245, size: 17, hojd: 70, color: "#fff00000" } 
+//nedräkning 
+var startTid = 180;
+//text på nedräkningen
+var visaKorText = 120; // 2 sekunder
+
+var speletStartat = false;
+//hur länge det ska vara timeout 
 var timeout = 20
 
-
 function drawZombie (x, y) {
+  //osynliga former som finns där för att man inte ska kunna komma ut ur vägen
     rectangle(x + 3, y - 10, 23, 65, "lightgreen")
     rectangle(x + 3, y - 25, 23, 65, "grey")
     circle(x + 15, y - 40, 20, "lightgreen")
     circle(x, y - 40, 3, "red")
     rectangle(x - 35, y - 20, 30, 14, "lightgreen")
     rectangle(x-20, y - 20, 30, 14, "grey")
+
 }
 
-   
+   // Pilens kropp
+rectangle(200, 200, 60, 10, "black");
+
+// Pilens spets
+line(260, 205, 245, 190, "black");
+line(260, 205, 245, 220, "black");
   var outerR = 300
   var innerR = 210
 
-   
+   //formel för oval
      function insideRectangle(px, py, rx, ry, rw, rh) {
        return px >= rx && px <= rx + rw && py >= ry && py <= ry + rh
      }
    function update() {
   clearScreen();
+  //nedräkningen till epelet (
+if (!speletStartat) {
 
-  var prevX = player.x
+    if (startTid > 0) {
+        startTid--;
+        text(500, 300, 70, Math.ceil(startTid / 60), "red");
+    }
+
+    else if (visaKorText > 0) {
+        visaKorText--;
+        text(350, 300, 60, "KÖR ÅT HÖGER!", "green");
+    }
+
+    else {
+        speletStartat = true;
+    }
+
+    return;
+}//)
+  // tillför när spelaren ska till baka till previous X och y koordinat 
+var prevX = player.x
   var prevY = player.y
 
-  if (timeout > 0){timeout--}
+  if (timeout > 0){timeout--}// den är också till nedräkningen
 
-
-  rectangle(mål.x, mål.y, mål.size, mål.hojd)
+//
+ // kvadraten till målet om man går på den så räknas varven (
+rectangle(mål.x, mål.y, mål.size, mål.hojd)
   if(keyboard.right){
     if ( player.x > mål.x && player.x < mål.x + mål.size && player.y > mål.y && player.y < mål.y + mål.hojd && timeout === 0){
       console.log("hahahah")
       varv = varv + 1;
       timeout = 20
     }
-  
+  //)
   }
-  if (varv > 2  ){text (100, 200, 200, "Good job you won",)}
+  // text när jag vinner 
+  if (varv > 2  ){text (100, 200, 100, "Good job you won",color="red", stopUpdate(),)}
   // 1. Loopa igenom zombie-arrayen 
   // 2. För varje zombies[i]
   // 3. kör en if-sats där zombies[i].x eller y kollas mot spelarens x eller y
   // 4. skriv rörelsen för zombies
+  //text på hur många liv och varv jag har 
 text(20, 45, 50, "Liv: " + liv, "red");
 text(20, 90, 50, "Varv: " + varv, "black");
 // if (player.x > 835 && player.y > 2*-35) {
 //     
+
+
+// när jag rör zombisen så går en bport och jag förlorar liv 
+  for (var i = 0; i < zombies.length; i++) {
+            
+            if( distance(player, zombies[i]) < 20) {
+              zombies.splice(i,1)
+              liv = liv - 1;
+          }
+        }
+        if (liv == 0){stopUpdate(), text (100, 200, 100, "Good job you lost", color="red")} 
 // }
 
   
     for (var i = 0; i < zombies.length; i++) {
-    if (distance(player, zombies[i]) < 65 && kanBliTraffad) {
+    //if (distance(player, zombies[i]) < 65 && kanBliTraffad) {
+     
+    
 
-        liv = liv - 1;
-        kanBliTraffad = false;
 
-        player.x = 100;
-        player.y = 300;
-    }
+      for (var i = 0; i < zombies.length; i++) {
 
-  for (var i = 0; i < zombies.length; i++) {
-
+        // en zombie loop 
     if (zombies[i].x < player.x) {
         zombies[i].x += zombies[i].speed;
     }
@@ -123,7 +207,7 @@ text(20, 90, 50, "Varv: " + varv, "black");
 //     }
 // }
      
-   
+   // kod till att använda tangenterna 
   if (keyboard.right) {
     player.x = player.x + player.speed;
   }
@@ -136,6 +220,7 @@ text(20, 90, 50, "Varv: " + varv, "black");
   if (keyboard.down) {
     player.y = player.y + player.speed;
   } 
+  // det är till dom osynliga blocken som ska förbjuda för mig att komma ut ur banan 
     circle(VANSTERc.x, VANSTERc.y, VANSTERc.size, VANSTERc.color)
     circle(HOGERc.x, HOGERc.y, HOGERc.size, HOGERc.color)
     rectangle(UPPEk.x, UPPEk.y, UPPEk.bredd, UPPEk.hojd, UPPEk.color)
@@ -144,7 +229,7 @@ text(20, 90, 50, "Varv: " + varv, "black");
     circle(MITThc.x, MITThc.y, MITThc.size, MITThc.color)
      
   
-
+  // det är själva koden som stoppar mig [
   var inUppeK = insideRectangle(player.x, player.y, UPPEk.x, UPPEk.y, UPPEk.bredd, UPPEk.hojd)
   var inNereK = insideRectangle(player.x, player.y, NEREk.x, NEREk.y, NEREk.bredd, NEREk.hojd)
 
@@ -184,13 +269,13 @@ text(20, 90, 50, "Varv: " + varv, "black");
   //   console.log("a")
   //   if(outsideVansterC || insideMittvc ) {
   //     console.log("b")
-  //     player.x = prevX
+  //     player.x = prevX'
   //     player.y = prevY
   //   }
   // }
 
   
-  
+    //det här är spelaren
     circle(player.x, player.y, player.size, player.color);
     
   
@@ -198,7 +283,7 @@ text(20, 90, 50, "Varv: " + varv, "black");
     for (var i = 0; i < zombies.length; i++) {
     drawZombie(zombies[i].x, zombies[i].y);
 }
- text(50, 50, 40, "x är: " + player.x + " y är: " + player.y, 10, 20, "white" )
+ //text(50, 50, 40, "x är: " + player.x + " y är: " + player.y, 10, 20, "white" )
   
   
 }}
